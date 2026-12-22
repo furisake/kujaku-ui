@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36">
-  <path fill="#000" d="M22.25 4h-8.5a1 1 0 0 0-.96.73l-5.54 19.4a.5.5 0 0 0 .62.62l5.05-1.44a1 1 0 0 0 .67-.55L18 14l4.41 8.76a1 1 0 0 0 .67.55l5.05 1.44a.5.5 0 0 0 .62-.62l-5.54-19.4a1 1 0 0 0-.96-.73Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>孔雀</title>
+  <g fill="currentColor">
+    <path d="M32 41c-5-9-8-19-8-27 0-6 3-10 8-10s8 4 8 10c0 8-3 18-8 27Z"/>
+    <path d="M27 45C15 40 8 31 8 22c0-6 5-9 9-6 6 4 5 17 10 29Z"/>
+    <path d="M27 45C15 40 8 31 8 22c0-6 5-9 9-6 6 4 5 17 10 29Z" transform="translate(64) scale(-1 1)"/>
+    <path d="M23 51C14 55 3 50 3 42c0-4 3-6 6-5 4 6 9 10 14 14Z"/>
+    <path d="M23 51C14 55 3 50 3 42c0-4 3-6 6-5 4 6 9 10 14 14Z" transform="translate(64) scale(-1 1)"/>
+    <path d="M32 46c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9Z"/>
+  </g>
 </svg>
