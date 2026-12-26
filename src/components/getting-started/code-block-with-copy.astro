@@ -1,0 +1,45 @@
+---
+import { renderToStaticMarkup } from "react-dom/server"
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@/components/ui/code-block"
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+import { highlightCode } from "@/lib/highlighter"
+
+interface Props {
+  id: string
+  title: string
+  command: string
+}
+
+const { id, title, command } = Astro.props
+const messages = useTranslations(getLangFromUrl(Astro.url))
+const highlightedCommand = (await highlightCode(command, "bash"))
+  ?.map((line) => renderToStaticMarkup(line))
+  .join("\n")
+---
+
+<CodeBlock>
+  <CodeBlockHeader>
+    <CodeBlockTitle {id} role="heading" aria-level={3}>
+      {title}
+    </CodeBlockTitle>
+    <CodeBlockActions>
+      <CodeBlockCopyButton
+        client:load
+        copyLabel={messages.copy}
+        copiedLabel={messages.copied}
+        value={command}
+        aria-describedby={id}
+      />
+    </CodeBlockActions>
+  </CodeBlockHeader>
+  <CodeBlockContent aria-labelledby={id}>
+    <span set:html={highlightedCommand} />
+  </CodeBlockContent>
+</CodeBlock>

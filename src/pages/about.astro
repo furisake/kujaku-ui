@@ -1,0 +1,305 @@
+---
+import TableOfContents from "@/components/layout/table-of-content.astro"
+import Layout from "@/layouts/main.astro"
+
+const heading = "About"
+const isProduction = import.meta.env.PROD
+const headings = {
+  "what-is-kujaku-ui": "What is Kujaku UI?",
+  "design-principles": "Design principles",
+  requirements: "Requirements",
+  resources: "Resources",
+  contributing: "Contributing",
+  licenses: "Licenses",
+}
+---
+
+<Layout page="About" title={`${heading} | Kujaku UI`}>
+  <h1 class="sr-only">{heading}</h1>
+  <div class="mx-auto grid max-w-3xl items-start gap-8 lg:max-w-[64rem] lg:grid-cols-[minmax(0,1fr)_14rem]">
+    <TableOfContents label="On this page" headings={headings} />
+    <article data-prose class="min-w-0 lg:col-start-1 lg:row-start-1">
+      <h2 id="what-is-kujaku-ui" tabindex="-1">
+        {headings["what-is-kujaku-ui"]}
+      </h2>
+      <p>
+        Kujaku UI is a shadcn/ui theme that supports accessibility for people
+        with color vision deficiencies. It includes light and dark palettes for
+        Tailwind CSS v4, and works with both Latin and Japanese text.
+      </p>
+      <h2 id="design-principles" tabindex="-1">
+        {headings["design-principles"]}
+      </h2>
+      <ul>
+        <li>
+          Meet all applicable visual accessibility requirements together in each
+          supported theme.
+        </li>
+        <li>Keep the interface stylish and visually cohesive.</li>
+        <li>Design for a wide range of applications and use cases.</li>
+        <li>Make it easy to install in new and existing projects.</li>
+      </ul>
+      <h2 id="requirements" tabindex="-1">
+        {headings.requirements}
+      </h2>
+      <p>
+        The same implementation must meet every applicable requirement below and
+        all applicable WCAG 2.2 Level A and AA criteria for visual
+        accessibility. Review the affected pages and components in both light
+        and dark themes before merging a change. Each theme must pass every
+        applicable check.
+      </p>
+      <ul>
+        <li>
+          <strong>Color and meaning.</strong> Give errors, required fields,
+          selection, and status a visible cue that works without color. Use
+          text, symbols, underlines, or other distinct visual cues as
+          appropriate.{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#use-of-color">WCAG 1.4.1</a>
+        </li>
+        <li>
+          <strong>Text contrast.</strong> Use at least <strong>4.5:1</strong>{" "}
+          contrast against the rendered background for ordinary text and{" "}
+          <strong>3:1</strong> for large text (at least 18 pt or 14 pt bold, or
+          the equivalent for CJK fonts). Check the foreground and background
+          together wherever the text appears, including interaction states.{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">
+            WCAG 1.4.3
+          </a>{" "}
+          ·{" "}
+          <a href="https://design.digital.go.jp/dads/foundations/color/accessibility/">
+            Digital Agency Design System
+          </a>
+        </li>
+        <li>
+          <strong>Non-text contrast.</strong> Use at least <strong>3:1</strong>{" "}
+          contrast against adjacent colors for the visual cues needed to
+          identify enabled controls, their states, and meaningful parts of
+          graphics. Check required borders, icons, and focus indicators against
+          the surfaces they touch.{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#non-text-contrast">
+            WCAG 1.4.11
+          </a>
+        </li>
+        <li>
+          <strong>Keyboard focus.</strong> Show a visible focus indicator on
+          each keyboard-operable control. Tab through the page and check that
+          sticky headers, footers, and overlays leave each focused control at
+          least partly visible.{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#focus-visible">WCAG 2.4.7</a> ·{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum">
+            WCAG 2.4.11
+          </a>
+        </li>
+        <li>
+          <strong>Text enlargement and reflow.</strong> Keep text and controls
+          usable at <strong>200%</strong> text size. At{" "}
+          <strong>320 CSS px</strong> wide (equivalent to <strong>400%</strong>{" "}
+          zoom from a 1,280 CSS px viewport), keep vertically scrolling pages
+          usable without horizontal page scrolling. Content such as data tables
+          may scroll in two directions where its two-dimensional layout is
+          essential.{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#resize-text">WCAG 1.4.4</a> ·{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#reflow">WCAG 1.4.10</a>
+        </li>
+        <li>
+          <strong>Text spacing.</strong> Apply user spacing overrides together
+          and check for clipped text, overlaps, or unusable controls. Test line
+          height at <strong>1.5×</strong>, spacing after paragraphs at{" "}
+          <strong>2×</strong>, letter spacing at <strong>0.12×</strong>, and
+          word spacing at <strong>0.16×</strong> the font size, where each
+          property applies to the writing system.{" "}
+          <a href="https://www.w3.org/TR/WCAG22/#text-spacing">WCAG 1.4.12</a>
+        </li>
+        <li>
+          <strong>Charts.</strong> Make series distinguishable without relying
+          on hue. Use direct labels where practical and add patterns, markers,
+          borders, or gaps where needed. Provide an equivalent text description
+          or accessible data table that conveys the chart’s information.{" "}
+          <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/">
+            UK Government Analysis Function chart color guidance
+          </a>
+        </li>
+        <li>
+          <strong>Display settings.</strong> Review the same controls, labels,
+          and charts under color vision simulations and in forced colors mode.
+          Verify that important cues and focus indicators stay visible in each
+          case.{" "}
+          <a href="https://developer.chrome.com/docs/devtools/accessibility/reference">
+            Chrome DevTools accessibility reference
+          </a>
+        </li>
+      </ul>
+      <h2 id="resources" tabindex="-1">
+        {headings.resources}
+      </h2>
+      <ul>
+        <li>
+          <strong>Accessibility criteria.</strong> The W3C standard defines
+          success criteria for use of color (1.4.1), text contrast (1.4.3),
+          non-text contrast (1.4.11), and keyboard focus visibility (2.4.7), and
+          focused components that remain at least partly visible (2.4.11).{" "}
+          <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> ·{" "}
+          <a href="https://waic.jp/translations/WCAG22/">
+            WAIC Japanese translation
+          </a>
+        </li>
+        <li>
+          <strong>Getting started.</strong> The Digital Agency's illustrated
+          guide introduces web accessibility with examples of text contrast and
+          layout problems that can occur when users enlarge text.{" "}
+          <a href="https://www.digital.go.jp/resources/introduction-to-web-accessibility-guidebook">
+            Introduction to Web Accessibility Guidebook (Japanese)
+          </a>
+        </li>
+        <li>
+          <strong>Visual cues and layout.</strong> W3C WAI's design tips show
+          how to pair color with labels or symbols, distinguish interactive
+          elements, and use headings and spacing to make pages easier to scan.{" "}
+          <a href="https://www.w3.org/WAI/tips/designing/">
+            Designing for Web Accessibility
+          </a>{" "}
+          ·{" "}
+          <a href="https://www.w3.org/WAI/tips/designing/ja">
+            Japanese translation
+          </a>
+        </li>
+        <li>
+          <strong>Color palettes and UI states.</strong> The Digital Agency
+          Design System explains how to choose foreground and background pairs,
+          check text and non-text contrast, and communicate status when users
+          perceive colors differently.{" "}
+          <a href="https://design.digital.go.jp/dads/foundations/color/accessibility/">
+            Color accessibility (Japanese)
+          </a>
+        </li>
+        <li>
+          <strong>Contrast in color tokens.</strong> The U.S. Web Design System
+          assigns each palette color a lightness grade and uses the difference
+          between grades to select foreground and background pairs that meet
+          text contrast targets.{" "}
+          <a href="https://designsystem.digital.gov/design-tokens/color/overview/#color-and-accessibility">
+            USWDS Using color
+          </a>
+        </li>
+        <li>
+          <strong>Keyboard focus styles.</strong> The GOV.UK Design System shows
+          how a two-color indicator helps focus stand out on light and dark
+          backgrounds, with examples for links, text inputs, radio buttons, and
+          checkboxes.{" "}
+          <a href="https://design-system.service.gov.uk/get-started/focus-states/">
+            Understanding focus state styles
+          </a>
+        </li>
+        <li>
+          <strong>Zoom and text spacing.</strong> These W3C explanations show
+          how layouts can reflow at narrow widths or high zoom, and how to keep
+          text and controls usable when users override line, paragraph, letter,
+          or word spacing.{" "}
+          <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">
+            Understanding Reflow
+          </a>{" "}
+          ·{" "}
+          <a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html">
+            Understanding Text Spacing
+          </a>
+        </li>
+        <li>
+          <strong>Accessible charts.</strong> The UK Government Analysis
+          Function explains how to choose palettes by data type, label series
+          directly, and use borders or gaps to distinguish neighboring chart
+          elements.{" "}
+          <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/">
+            UK Government Analysis Function chart color guidance
+          </a>
+        </li>
+        <li>
+          <strong>Dashboard palettes.</strong> The Digital Agency's guide shows
+          how to assign colors to chart series and status indicators while
+          accounting for contrast and color vision differences.{" "}
+          <a href="https://www.digital.go.jp/resources/dashboard-guidebook/color-palette">
+            Dashboard color palettes (Japanese)
+          </a>
+        </li>
+        <li>
+          <strong>Manual review.</strong> W3C WAI's introductory checks explain
+          how to review text contrast, visible focus during keyboard navigation,
+          and whether content stays usable when enlarged.{" "}
+          <a href="https://www.w3.org/WAI/test-evaluate/preliminary/">
+            Easy Checks
+          </a>
+        </li>
+        <li>
+          <strong>Browser inspection.</strong> Chrome DevTools documents how to
+          inspect text contrast and preview color vision deficiencies, light and
+          dark color schemes, and forced colors.{" "}
+          <a href="https://developer.chrome.com/docs/devtools/accessibility/reference">
+            Chrome DevTools accessibility reference
+          </a>
+        </li>
+      </ul>
+      <h2 id="contributing" tabindex="-1">
+        {headings.contributing}
+      </h2>
+      <p>
+        We welcome bug reports and other contributions to Kujaku UI. Ideas for
+        improvements and pull requests that put them into practice are
+        especially welcome.
+      </p>
+      <h2 id="licenses" tabindex="-1">
+        {headings.licenses}
+      </h2>
+      <ul>
+        <li>
+          <a href="/licenses/kujaku.txt">Kujaku UI MIT License</a>
+        </li>
+        <li>
+          <a href="/licenses/astro.txt">Astro license</a>
+        </li>
+        <li>
+          <a href="/licenses/biz-udpgothic.txt">BIZ UDPGothic font license</a>
+        </li>
+        <li>
+          <a href="/licenses/shiki-themes.txt">Shiki themes license</a>
+        </li>
+        <li>
+          <a href="/licenses/tailwindcss.txt">Tailwind CSS license</a>
+        </li>
+        <li>
+          <a href="/licenses/tw-animate-css.txt">tw-animate-css license</a>
+        </li>
+        {isProduction && (
+          <li>
+            <a href="/licenses/bundled-dependencies.md">
+              Bundled dependency licenses
+            </a>
+          </li>
+        )}
+        <li>
+          <a href="/licenses/x-logo.txt">X logo notice</a>
+        </li>
+      </ul>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  article > :global(* + *) {
+    margin-block-start: 1rem;
+  }
+
+  article > :global(h2:not(:first-child)) {
+    margin-block-start: 2rem;
+  }
+
+  article > :global(ul) {
+    list-style: disc outside;
+    padding-inline-start: 1.25em;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+
+  article > :global(ul > li + li) {
+    margin-block-start: 0.75em;
+  }
+</style>

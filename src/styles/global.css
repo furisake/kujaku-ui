@@ -1,13 +1,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource/biz-udpgothic/400.css";
+@import "@fontsource/biz-udpgothic/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Use the same type family for body copy and headings, including Japanese text. */
   --font-heading: var(--font-sans);
-  --font-sans: "Geist Variable", sans-serif;
+  --font-sans: "BIZ UDPGothic", sans-serif;
+  --leading-prose: 1.7;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,73 +51,88 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Review foreground and surface tokens together in both
+   palettes, especially muted text, control borders, and destructive states. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --color-scheme: light;
+  --background: #f7f8f9;
+  --foreground: #313e48;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #0b4856;
+  --primary-foreground: #ffffff;
+  --link-foreground: #62338d;
+  --secondary: #e4edf1;
+  --secondary-foreground: #243441;
+  --muted: #edf0f2;
+  --muted-foreground: #3b4b56;
+  --accent: #d1edf4;
+  --accent-foreground: var(--secondary-foreground);
+  --destructive: #a1001b;
+  --border: #697680;
+  --input: #5b6873;
+  --ring: #436581;
+  --code-background: #192631;
+  --code-destructive: #ffe9e1;
+  --code-radius: 0.375rem;
+  --code-ring: #ffd378;
+  --inline-code-foreground: #78313b;
+  --chart-1: #385e85;
+  --chart-2: #80527b;
+  --chart-3: #306b5e;
+  --chart-4: #8c563a;
+  --chart-5: #555b6a;
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #edf1f2;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --color-scheme: dark;
+  --background: #161f24;
+  --foreground: #eff4f6;
+  --card: #202b31;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #7ec6d6;
+  --primary-foreground: #192c34;
+  --link-foreground: #e5c4fc;
+  --secondary: #2e404b;
+  --secondary-foreground: var(--foreground);
+  --muted: #29363d;
+  --muted-foreground: #dbe5ea;
+  --accent: #1e4858;
+  --accent-foreground: var(--foreground);
+  --destructive: #ffa57c;
+  --border: #94a7b2;
+  --input: #9fb1bc;
+  --ring: #d3ca91;
+  --code-background: #f7fafc;
+  --code-destructive: #822120;
+  --code-ring: #203ee0;
+  --inline-code-foreground: #f8bdb6;
+  --chart-1: #98b9de;
+  --chart-2: #cfa7d1;
+  --chart-3: #83c8b3;
+  --chart-4: #e7ae86;
+  --chart-5: #c4c8d2;
+  --sidebar: #1d282e;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
@@ -126,5 +144,397 @@
   }
   html {
     @apply font-sans;
+  }
+  p {
+    @apply leading-prose;
+  }
+
+  /* Make prose links recognizable in both theme palettes and forced colors. */
+  a[href]:not(:where(
+    nav *,
+    [data-slot="navigation-menu-link"],
+    [data-slot="button"],
+    [data-slot="button"] *
+  )) {
+    color: var(--link-foreground);
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+
+    &:where(:hover, :focus-visible) {
+      text-decoration-thickness: 0.15em;
+    }
+  }
+
+  :where(code:not(pre code)) {
+    @apply inline-block max-w-full rounded-[0.1875rem] px-[0.22em] font-mono leading-snug;
+    /* Include space between the borders when inline code lands on consecutive lines. */
+    margin-block: 0.08em;
+    border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: color-mix(in srgb, var(--inline-code-foreground) 65%, var(--foreground));
+    font-size: 0.86em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Unitless line heights follow text enlargement, and
+     long unbroken headings can wrap within narrow layouts. */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    @apply text-4xl/[1.15] font-bold tracking-tight mb-6 text-balance sm:text-5xl/[1.15];
+  }
+  h2 {
+    @apply text-xl/[1.25] tracking-tight text-balance sm:text-2xl/[1.25];
+    margin-block-end: --spacing(3);
+
+    &:where(:not(:first-child)) {
+      margin-block-start: --spacing(10);
+    }
+  }
+  h3, h4, h5, h6 {
+    margin-block-end: --spacing(2);
+
+    &:where(:not(:first-child)) {
+      margin-block-start: --spacing(6);
+    }
+  }
+  h3 {
+    @apply text-lg/[1.4];
+  }
+  h4 {
+    @apply text-base/[1.45];
+  }
+  h5 {
+    @apply text-[0.9375rem]/[1.5];
+  }
+  h6 {
+    @apply text-sm/[1.5];
+  }
+}
+
+/* Give each emphasis style a visible cue that works in forced colors. */
+@utility kujaku-text-emphasis-primary {
+  @apply font-bold;
+  color: var(--primary);
+  -webkit-text-stroke: 0.05em currentColor;
+}
+
+@utility kujaku-text-emphasis-accent {
+  @apply font-bold;
+  color: var(--accent-foreground);
+  text-decoration: underline double 0.08em;
+  text-underline-offset: 0.16em;
+}
+
+@utility kujaku-text-emphasis-destructive {
+  @apply font-bold;
+  color: var(--destructive);
+  text-decoration: underline wavy;
+  text-underline-offset: 0.2em;
+}
+
+/* Keep browser-rendered controls in the theme's color scheme. */
+:where(html, .dark) {
+  color-scheme: var(--color-scheme);
+}
+
+/* Underlines and inset borders identify states by shape. */
+:where([data-slot="tabs-trigger"][data-active], [data-slot="navigation-menu-link"][data-active]) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Use the theme's muted text color for idle, unselected tabs. */
+:where([data-slot="tabs-trigger"]:not([data-active], :hover)) {
+  color: var(--muted-foreground);
+}
+
+:where([data-slot="toggle"][aria-pressed="true"]) {
+  outline: 1px solid var(--input);
+  outline-offset: -2px;
+}
+
+/* Limit the dark destructive tint to keep labels readable on accent surfaces. */
+:where(.dark) :where([data-slot="button"].text-destructive, [data-slot="badge"][data-variant="destructive"]) {
+  background-color: color-mix(in srgb, var(--destructive) 5%, transparent);
+
+  &:where(button, a):where(:hover, :focus-visible) {
+    background-color: color-mix(in srgb, var(--destructive) 8%, transparent);
+  }
+}
+
+:where(.dark) :where([role="menuitem"][data-variant="destructive"]:is(:focus, [data-highlighted]):not([aria-disabled="true"], [data-disabled])) {
+  background-color: color-mix(in srgb, var(--destructive) 8%, transparent);
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+}
+
+/* Use the primary button colors to keep the current popup item's text
+   readable and its background distinct from the popup surface.
+   Combobox focus can stay in the input, so also style data-highlighted. */
+:where(
+  [data-slot$="-item"],
+  [data-slot$="-sub-trigger"]
+):where([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]):is(:focus, [data-highlighted]):not([data-variant="destructive"], [aria-disabled="true"], [data-disabled]) {
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Keep pattern and outline visible in system colors. */
+[data-slot="fill-patterns"] {
+  --kujaku-fill-ink: var(--kujaku-fill-color);
+}
+
+[data-slot="fill-patterns"] > svg > defs {
+  forced-color-adjust: none;
+}
+
+.kujaku-fill-solid {
+  --kujaku-fill: var(--kujaku-fill-ink);
+  --kujaku-fill-stroke: var(--kujaku-fill-ink);
+}
+.kujaku-fill-stripes-horizontal {
+  --kujaku-fill: var(--kujaku-fill-stripes-horizontal);
+  --kujaku-fill-stroke: var(--kujaku-fill-stripes-horizontal-ink);
+}
+.kujaku-fill-stripes-vertical {
+  --kujaku-fill: var(--kujaku-fill-stripes-vertical);
+  --kujaku-fill-stroke: var(--kujaku-fill-stripes-vertical-ink);
+}
+.kujaku-fill-stripes-up {
+  --kujaku-fill: var(--kujaku-fill-stripes-up);
+  --kujaku-fill-stroke: var(--kujaku-fill-stripes-up-ink);
+}
+.kujaku-fill-stripes-down {
+  --kujaku-fill: var(--kujaku-fill-stripes-down);
+  --kujaku-fill-stroke: var(--kujaku-fill-stripes-down-ink);
+}
+.kujaku-fill-dots-small {
+  --kujaku-fill: var(--kujaku-fill-dots-small);
+  --kujaku-fill-stroke: var(--kujaku-fill-dots-small-ink);
+}
+.kujaku-fill-dots-large {
+  --kujaku-fill: var(--kujaku-fill-dots-large);
+  --kujaku-fill-stroke: var(--kujaku-fill-dots-large-ink);
+}
+.kujaku-fill-dots-staggered {
+  --kujaku-fill: var(--kujaku-fill-dots-staggered);
+  --kujaku-fill-stroke: var(--kujaku-fill-dots-staggered-ink);
+}
+
+/* Recharts puts the series class on a group around the individual bars. */
+:is(
+  .kujaku-fill-solid,
+  .kujaku-fill-stripes-horizontal,
+  .kujaku-fill-stripes-vertical,
+  .kujaku-fill-stripes-up,
+  .kujaku-fill-stripes-down,
+  .kujaku-fill-dots-small,
+  .kujaku-fill-dots-large,
+  .kujaku-fill-dots-staggered
+):not(.recharts-bar),
+:is(
+  .kujaku-fill-solid,
+  .kujaku-fill-stripes-horizontal,
+  .kujaku-fill-stripes-vertical,
+  .kujaku-fill-stripes-up,
+  .kujaku-fill-stripes-down,
+  .kujaku-fill-dots-small,
+  .kujaku-fill-dots-large,
+  .kujaku-fill-dots-staggered
+) .recharts-bar-rectangle .recharts-rectangle {
+  fill: var(--kujaku-fill);
+  stroke: var(--kujaku-fill-stroke);
+  forced-color-adjust: none;
+}
+
+.kujaku-bg-solid {
+  --kujaku-bg-ink: var(--kujaku-fill-ink);
+  background-color: var(--kujaku-bg-ink);
+}
+
+.kujaku-bg-stripes-horizontal {
+  --kujaku-bg-angle: 180deg;
+  --kujaku-bg-ink: var(--kujaku-fill-stripes-horizontal-ink);
+}
+.kujaku-bg-stripes-vertical {
+  --kujaku-bg-angle: 90deg;
+  --kujaku-bg-ink: var(--kujaku-fill-stripes-vertical-ink);
+}
+.kujaku-bg-stripes-up {
+  --kujaku-bg-angle: 135deg;
+  --kujaku-bg-ink: var(--kujaku-fill-stripes-up-ink);
+}
+.kujaku-bg-stripes-down {
+  --kujaku-bg-angle: 45deg;
+  --kujaku-bg-ink: var(--kujaku-fill-stripes-down-ink);
+}
+
+:is(
+  .kujaku-bg-stripes-horizontal,
+  .kujaku-bg-stripes-vertical,
+  .kujaku-bg-stripes-up,
+  .kujaku-bg-stripes-down
+) {
+  background-image: repeating-linear-gradient(
+    var(--kujaku-bg-angle),
+    transparent 0 0.5px,
+    var(--kujaku-bg-ink) 0.5px 3.5px,
+    transparent 3.5px 6px
+  );
+}
+
+.kujaku-bg-dots-small {
+  --kujaku-bg-ink: var(--kujaku-fill-dots-small-ink);
+  background-image: radial-gradient(circle, var(--kujaku-bg-ink) 1.5px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+.kujaku-bg-dots-large {
+  --kujaku-bg-ink: var(--kujaku-fill-dots-large-ink);
+  background-image: radial-gradient(circle, var(--kujaku-bg-ink) 2.75px, transparent 2.75px);
+  background-size: 10px 10px;
+}
+.kujaku-bg-dots-staggered {
+  --kujaku-bg-ink: var(--kujaku-fill-dots-staggered-ink);
+  background-image:
+    radial-gradient(circle at 3px 3px, var(--kujaku-bg-ink) 2px, transparent 2px),
+    radial-gradient(circle at 9px 9px, var(--kujaku-bg-ink) 2px, transparent 2px);
+  background-size: 12px 12px;
+}
+
+/* Draw the outline around the whole input group when its control is focused. */
+:focus-visible:not(:where([data-slot="input-group"] > [data-slot="input-group-control"])),
+[data-slot="input-group"]:has(> [data-slot="input-group-control"]:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Style the upstream CodeBlock slots so both registry items work with shadcn add. */
+[data-slot="code-block"],
+:where([data-slot="code-block"]) [data-slot="code-block-copy-button"] {
+  border-radius: var(--code-radius);
+}
+
+[data-slot="code-block-header"] {
+  border-block-end: 1px solid var(--border);
+  background-color: var(--muted);
+  padding-block: 0.5rem;
+}
+
+[data-slot="code-block-title"] {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Use a contrasting surface inside the code area. */
+:where([data-slot="code-block"][data-variant="default"]) > [data-slot="code-block-content"] {
+  --border: color-mix(in srgb, var(--background) 60%, var(--code-background));
+  --muted: color-mix(in srgb, var(--code-background) 90%, var(--background));
+  --muted-foreground: var(--background);
+  --destructive: var(--code-destructive);
+  --ring: var(--code-ring);
+  background-color: var(--code-background);
+  color: var(--background);
+}
+
+[data-slot="code-block-content"] {
+  /* Preserve text contrast at the edges of a scrollable block. */
+  mask-image: none;
+}
+
+:where([data-slot="code-block-content"][data-numbered]) [data-slot="code-block-line"]::before {
+  border-inline-end: 1px solid var(--border);
+  padding-inline-end: 0.5rem;
+}
+
+/* Keep the 5.5:1 syntax and 8:1 neutral contrast targets while preserving token hues. */
+:where([data-slot="code-block"][data-variant="default"] > [data-slot="code-block-content"]) span[style*="--shiki-light:"][style*="--shiki-dark:"] {
+  --code-token: var(--shiki-dark);
+  --code-token-lightness: max(l, calc(0.98 - min(0.105, c)));
+  color: color-mix(in srgb, var(--code-token) 20%, var(--background));
+
+  @supports (color: oklch(from red l c h)) {
+    color: oklch(from var(--code-token) var(--code-token-lightness) calc(c * 1.12) h);
+  }
+}
+
+:where(.dark [data-slot="code-block"][data-variant="default"] > [data-slot="code-block-content"]) span[style*="--shiki-light:"][style*="--shiki-dark:"] {
+  --code-token: var(--shiki-light);
+  --code-token-lightness: min(l, calc(0.22 + min(0.12, c)));
+}
+
+/* Inset the shared focus outline for the scrollable code area. */
+[data-slot="code-block-content"]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Use system colors for focus and control boundaries. */
+@media (forced-colors: active) {
+  :focus-visible,
+  [data-slot="input-group"]:has(> [data-slot="input-group-control"]:focus-visible) {
+    outline-color: Highlight;
+  }
+
+  :where([data-slot="button"], [data-slot="switch"]) {
+    border-color: ButtonText;
+  }
+
+  :where([data-slot="switch-thumb"], [data-slot="radio-group-indicator"] > span) {
+    /* Use the system text color for indicators drawn with a background fill. */
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  :where([data-slot="tabs-trigger"][data-active], [data-slot="toggle"][aria-pressed="true"]) {
+    border-color: Highlight;
+  }
+
+  /* Keep the keyboard highlight visible when the browser forces colors. */
+  :where(
+    [data-slot$="-item"],
+    [data-slot$="-sub-trigger"]
+  ):where([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]):is(:focus, [data-highlighted]):not([data-variant="destructive"], [aria-disabled="true"], [data-disabled]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  [data-slot="fill-patterns"] {
+    --kujaku-fill-ink: CanvasText;
+    --kujaku-fill-forced-ink: CanvasText;
+  }
+
+  .kujaku-bg-solid {
+    forced-color-adjust: none;
+    color: Canvas;
+  }
+
+  :is(
+    .kujaku-bg-stripes-horizontal,
+    .kujaku-bg-stripes-vertical,
+    .kujaku-bg-stripes-up,
+    .kujaku-bg-stripes-down,
+    .kujaku-bg-dots-small,
+    .kujaku-bg-dots-large,
+    .kujaku-bg-dots-staggered
+  ) {
+    /* Preserve the gradients using the user's system colors. */
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  :where([data-slot="chart"], [data-slot="fill-patterns"]) {
+    /* Draw marks in the user's text color and identify series by pattern or label. */
+    --chart-1: CanvasText;
+    --chart-2: CanvasText;
+    --chart-3: CanvasText;
+    --chart-4: CanvasText;
+    --chart-5: CanvasText;
   }
 }

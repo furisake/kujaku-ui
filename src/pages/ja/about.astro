@@ -1,0 +1,323 @@
+---
+import TableOfContents from "@/components/layout/table-of-content.astro"
+import Layout from "@/layouts/main.astro"
+
+const heading = "Kujaku UI について"
+const isProduction = import.meta.env.PROD
+const headings = {
+  "what-is-kujaku-ui": "Kujaku UI とは",
+  "design-principles": "デザイン原則",
+  requirements: "要件",
+  resources: "関連資料",
+  contributing: "コントリビュート",
+  licenses: "ライセンス",
+}
+---
+
+<Layout page="About" title={`${heading} | Kujaku UI`}>
+  <h1 class="sr-only">{heading}</h1>
+  <div class="mx-auto grid max-w-3xl items-start gap-8 lg:max-w-[64rem] lg:grid-cols-[minmax(0,1fr)_14rem]">
+    <TableOfContents label="目次" headings={headings} />
+    <article data-prose class="min-w-0 lg:col-start-1 lg:row-start-1">
+      <h2 id="what-is-kujaku-ui" tabindex="-1">
+        {headings["what-is-kujaku-ui"]}
+      </h2>
+      <p>
+        Kujaku
+        UIは、色覚の違いなど、見え方の多様性に対応したshadcn/uiテーマです。Tailwind
+        CSS
+        v4に対応し、ライトとダークのカラーパレットを備えています。アルファベットだけでなく、日本語にも対応しています。
+      </p>
+
+      <h2 id="design-principles" tabindex="-1">
+        {headings["design-principles"]}
+      </h2>
+      <ul>
+        <li>
+          提供する各テーマで、該当する視覚アクセシビリティの要件をすべて満たす。
+        </li>
+        <li>見た目に一貫性を持たせ、洗練されたデザインにする。</li>
+        <li>幅広いアプリケーションや利用場面に対応する。</li>
+        <li>新規・既存のどちらのプロジェクトにも導入しやすくする。</li>
+      </ul>
+
+      <h2 id="requirements" tabindex="-1">
+        {headings.requirements}
+      </h2>
+      <p>
+        同じ実装で、以下の該当要件と WCAG 2.2 レベル A および AA
+        の視覚アクセシビリティに関する該当基準をすべて満たします。
+        変更をマージする前に、影響のあるページやコンポーネントをライトとダークの両テーマで確認します。
+      </p>
+      <ul>
+        <li>
+          <strong>色と意味。</strong>{" "}
+          エラー、必須項目、選択、状態には、色に頼らず識別できる手がかりを付けます。
+          内容に応じて、テキスト、記号、下線などを使います。
+          <a href="https://www.w3.org/TR/WCAG22/#use-of-color">WCAG 1.4.1</a>
+        </li>
+        <li>
+          <strong>テキストのコントラスト。</strong>
+          表示される背景に対して、通常の文字は <strong>4.5:1</strong>{" "}
+          以上、大きな文字は <strong>3:1</strong>{" "}
+          以上のコントラスト比を確保します。 大きな文字の目安は 18 pt
+          以上、太字なら 14 pt 以上で、CJK
+          フォントではそれに相当するサイズです。
+          操作時の各状態も含め、文字色と背景色の組み合わせを確認します。
+          <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">
+            WCAG 1.4.3
+          </a>{" "}
+          ·
+          <a href="https://design.digital.go.jp/dads/foundations/color/accessibility/">
+            デジタル庁デザインシステム
+          </a>
+        </li>
+        <li>
+          <strong>テキスト以外のコントラスト。</strong>
+          操作可能なコントロールとその状態、図の意味のある部分を識別する手がかりには、隣接色に対して{" "}
+          <strong>3:1</strong> 以上のコントラスト比を確保します。
+          必要な境界線、アイコン、フォーカス表示と、それらに接する面の色を確認します。
+          <a href="https://www.w3.org/TR/WCAG22/#non-text-contrast">
+            WCAG 1.4.11
+          </a>
+        </li>
+        <li>
+          <strong>キーボードフォーカス。</strong>{" "}
+          キーボードで操作できる各コントロールのフォーカスを視認できるようにします。
+          Tab
+          キーでページを移動し、固定ヘッダー、フッター、オーバーレイでフォーカス中のコントロール全体が隠れないことを確認します。
+          <a href="https://www.w3.org/TR/WCAG22/#focus-visible">WCAG 2.4.7</a> ·
+          <a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum">
+            WCAG 2.4.11
+          </a>
+        </li>
+        <li>
+          <strong>文字の拡大とリフロー。</strong>
+          文字サイズを <strong>200%</strong>{" "}
+          にしても、文章を読んだりコントロールを操作したりできるようにします。
+          ビューポートが<strong>幅 320 CSS ピクセル</strong>（幅 1,280 CSS
+          ピクセルで <strong>400%</strong>{" "}
+          に拡大した場合に相当）でも、縦にスクロールするページ全体に横スクロールが発生しないようにします。
+          データ表など、二次元の配置が欠かせない領域では、縦横両方向にスクロールできます。
+          <a href="https://www.w3.org/TR/WCAG22/#resize-text">WCAG 1.4.4</a> ·
+          <a href="https://www.w3.org/TR/WCAG22/#reflow">WCAG 1.4.10</a>
+        </li>
+        <li>
+          <strong>テキストの間隔。</strong>
+          利用者による間隔の設定をまとめて適用し、文字切れ、重なり、操作できないコントロールが発生しないことを確認します。
+          表記体系に応じて、フォントサイズに対して行の高さ{" "}
+          <strong>1.5 倍</strong>
+          、段落後の間隔 <strong>2 倍</strong>、文字間隔{" "}
+          <strong>0.12 倍</strong>
+          、単語間隔 <strong>0.16 倍</strong>で確認します。
+          <a href="https://www.w3.org/TR/WCAG22/#text-spacing">WCAG 1.4.12</a>
+        </li>
+        <li>
+          <strong>グラフ。</strong> 色相に頼らず系列を区別できるようにします。
+          可能な箇所では対象に直接ラベルを付け、必要に応じて模様、マーカー、境界線、余白を使います。
+          グラフと同じ情報を伝える説明文や、アクセシブルなデータ表も用意します。
+          <a
+            href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/"
+            hreflang="en"
+          >
+            英国政府のグラフ配色ガイド（英語）
+          </a>
+        </li>
+        <li>
+          <strong>表示設定。</strong>{" "}
+          色の見え方のシミュレーションと強制カラーモードで、同じコントロール、ラベル、グラフを確認します。
+          どの設定でも、重要な手がかりやフォーカス表示を視認できることを確かめます。
+          <a href="https://developer.chrome.com/docs/devtools/accessibility/reference">
+            Chrome DevTools のアクセシビリティリファレンス
+          </a>
+        </li>
+      </ul>
+
+      <h2 id="resources" tabindex="-1">
+        {headings.resources}
+      </h2>
+      <ul>
+        <li>
+          <strong>アクセシビリティの基準。</strong> W3C
+          の規格には、色の使用（1.4.1）、テキストのコントラスト（1.4.3）、非テキストのコントラスト（1.4.11）、フォーカスの可視化（2.4.7）、フォーカスが隠れないこと（2.4.11）の達成基準があります。
+          <a href="https://www.w3.org/TR/WCAG22/" hreflang="en">
+            WCAG 2.2 原文（英語）
+          </a>{" "}
+          ·
+          <a href="https://waic.jp/translations/WCAG22/">WAIC による日本語訳</a>
+        </li>
+        <li>
+          <strong>入門。</strong>{" "}
+          デジタル庁の図解ガイドでは、文字のコントラストや、拡大時に起きるレイアウトの問題を例に、ウェブアクセシビリティを解説しています。
+          <a href="https://www.digital.go.jp/resources/introduction-to-web-accessibility-guidebook">
+            ウェブアクセシビリティ導入ガイドブック
+          </a>
+        </li>
+        <li>
+          <strong>視覚的な手がかりとレイアウト。</strong> W3C WAI
+          のデザインのヒントでは、色とラベルや記号を組み合わせ、操作できる要素を見分けやすくし、見出しと余白で情報を探しやすくする方法を紹介しています。
+          <a href="https://www.w3.org/WAI/tips/designing/" hreflang="en">
+            デザインのヒント（英語）
+          </a>{" "}
+          ·<a href="https://www.w3.org/WAI/tips/designing/ja">日本語訳</a>
+        </li>
+        <li>
+          <strong>配色と UI の状態。</strong>{" "}
+          デジタル庁デザインシステムは、前景と背景の組み合わせの選び方、テキストと非テキストのコントラストの確認方法、色の見え方が異なる利用者への状態の伝え方を解説しています。
+          <a href="https://design.digital.go.jp/dads/foundations/color/accessibility/">
+            デジタル庁デザインシステムのカラーアクセシビリティ
+          </a>
+        </li>
+        <li>
+          <strong>カラートークンのコントラスト。</strong> 米国の Web Design
+          System
+          はパレットの各色に明度の段階を設定し、その差を使ってコントラストの目標を満たす前景色と背景色を選びます。
+          <a
+            href="https://designsystem.digital.gov/design-tokens/color/overview/#color-and-accessibility"
+            hreflang="en"
+          >
+            USWDS の色の使い方（英語）
+          </a>
+        </li>
+        <li>
+          <strong>キーボードフォーカスの見た目。</strong> GOV.UK Design System
+          は、明るい背景でも暗い背景でも目立つ2色のフォーカス表示を、リンク、入力欄、ラジオボタン、チェックボックスの例で解説しています。
+          <a
+            href="https://design-system.service.gov.uk/get-started/focus-states/"
+            hreflang="en"
+          >
+            フォーカス状態のスタイル（英語）
+          </a>
+        </li>
+        <li>
+          <strong>拡大とテキストの間隔。</strong> W3C
+          の解説では、画面が狭いときや大きく拡大したときにレイアウトを折り返す方法と、行・段落・文字・単語の間隔が変更されても操作できるようにする方法を示しています。
+          <a
+            href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+            hreflang="en"
+          >
+            リフローの解説（英語）
+          </a>{" "}
+          ·
+          <a
+            href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
+            hreflang="en"
+          >
+            テキストの間隔の解説（英語）
+          </a>
+        </li>
+        <li>
+          <strong>アクセシブルなグラフ。</strong>{" "}
+          英国政府のガイドは、データの種類に応じたパレットの選び方、系列への直接ラベル、罫線や余白で隣接要素を区別する方法を解説しています。
+          <a
+            href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/"
+            hreflang="en"
+          >
+            英国政府のグラフ配色ガイド（英語）
+          </a>
+        </li>
+        <li>
+          <strong>ダッシュボードの配色。</strong>{" "}
+          デジタル庁のガイドブックでは、コントラストや色の見え方の違いを考慮しながら、グラフの系列や状態表示に色を割り当てる方法を解説しています。
+          <a href="https://www.digital.go.jp/resources/dashboard-guidebook/color-palette">
+            ダッシュボードのカラーパレット
+          </a>
+        </li>
+        <li>
+          <strong>手動での確認。</strong> W3C WAI
+          の入門チェックでは、文字のコントラスト、キーボード操作時のフォーカス表示、拡大時に操作できるかの確認方法を説明しています。
+          <a
+            href="https://www.w3.org/WAI/test-evaluate/preliminary/"
+            hreflang="en"
+          >
+            アクセシビリティの簡易チェック（英語）
+          </a>
+        </li>
+        <li>
+          <strong>ブラウザーでの検証。</strong> Chrome DevTools
+          では、コントラストの検査や、色覚特性、ライトとダーク、強制カラーの各表示設定のプレビューができます。
+          <a href="https://developer.chrome.com/docs/devtools/accessibility/reference">
+            Chrome DevTools のアクセシビリティリファレンス
+          </a>
+        </li>
+      </ul>
+
+      <h2 id="contributing" tabindex="-1">
+        {headings.contributing}
+      </h2>
+      <p>
+        不具合の報告など、Kujaku UI
+        へのコントリビュートを歓迎します。特に、改善の提案や、それを形にするプルリクエストは大歓迎です。
+      </p>
+
+      <h2 id="licenses" tabindex="-1">
+        {headings.licenses}
+      </h2>
+      <ul>
+        <li>
+          <a href="/licenses/kujaku.txt" hreflang="en">
+            Kujaku UI の MIT ライセンス
+          </a>
+        </li>
+        <li>
+          <a href="/licenses/astro.txt" hreflang="en">
+            Astro のライセンス
+          </a>
+        </li>
+        <li>
+          <a href="/licenses/biz-udpgothic.txt" hreflang="en">
+            BIZ UDPゴシックのライセンス
+          </a>
+        </li>
+        <li>
+          <a href="/licenses/shiki-themes.txt" hreflang="en">
+            Shiki テーマのライセンス
+          </a>
+        </li>
+        <li>
+          <a href="/licenses/tailwindcss.txt" hreflang="en">
+            Tailwind CSS のライセンス
+          </a>
+        </li>
+        <li>
+          <a href="/licenses/tw-animate-css.txt" hreflang="en">
+            tw-animate-css のライセンス
+          </a>
+        </li>
+        {isProduction && (
+          <li>
+            <a href="/licenses/bundled-dependencies.md" hreflang="en">
+              同梱する依存ライブラリのライセンス
+            </a>
+          </li>
+        )}
+        <li>
+          <a href="/licenses/x-logo.txt" hreflang="en">
+            X ロゴの利用に関する表記
+          </a>
+        </li>
+      </ul>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  article > :global(* + *) {
+    margin-block-start: 1rem;
+  }
+
+  article > :global(h2:not(:first-child)) {
+    margin-block-start: 2rem;
+  }
+
+  article > :global(ul) {
+    list-style: disc outside;
+    padding-inline-start: 1.25em;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+
+  article > :global(ul > li + li) {
+    margin-block-start: 0.75em;
+  }
+</style>

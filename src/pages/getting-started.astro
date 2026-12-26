@@ -1,0 +1,124 @@
+---
+import { InfoIcon } from "lucide-react"
+import CodeBlockWithCopy from "@/components/getting-started/code-block-with-copy.astro"
+import CodeBlock from "@/components/getting-started/code-block.astro"
+import {
+  FillPatternTable,
+  LinePresetTable,
+  TextEmphasisTable,
+} from "@/components/getting-started/tables"
+import {
+  addButtonCommand,
+  applyThemeCommand,
+  chartFillExample,
+  chartPresetsExample,
+  getTextEmphasisExampleCode,
+  initializeCommand,
+} from "@/components/getting-started/examples-codes"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { gettingStartedMessages } from "@/i18n/getting-started-messages"
+import { useTranslatedPath } from "@/i18n/utils"
+import Layout from "@/layouts/main.astro"
+
+const guideMessages = gettingStartedMessages.en
+const { textEmphasis, resources } = guideMessages
+const translatedPath = useTranslatedPath("en")
+---
+
+<Layout page="Getting started" title={`${guideMessages.title} | Kujaku UI`}>
+  <div class="getting-started mx-auto max-w-3xl">
+    <h1>{guideMessages.title}</h1>
+    <h2 id="install-kujaku">{guideMessages.install}</h2>
+    <ol class="grid">
+      <li class="min-w-0">
+        <CodeBlockWithCopy
+          id="initialize-kujaku"
+          title={guideMessages.initialize}
+          command={initializeCommand}
+        />
+      </li>
+      <li class="min-w-0">
+        <div class="text-center">{guideMessages.or}</div>
+        <CodeBlockWithCopy
+          id="apply-theme"
+          title={guideMessages.applyTheme}
+          command={applyThemeCommand}
+        />
+      </li>
+    </ol>
+    <div data-prose class="mt-10">
+      <h2 id="text-emphasis">{textEmphasis.title}</h2>
+      <p>{textEmphasis.intro}</p>
+      <TextEmphasisTable locale="en" />
+      <p class="mt-4">{guideMessages.example}</p>
+      <CodeBlock
+        label={textEmphasis.codeLabel}
+        code={getTextEmphasisExampleCode("en")}
+      />
+    </div>
+    <h2 id="apply-kujaku">{guideMessages.components}</h2>
+    {guideMessages.componentsHelp}
+    <CodeBlockWithCopy
+      id="add-component"
+      title={guideMessages.addButton}
+      command={addButtonCommand}
+    />
+    <h2 id="chart-fill-patterns">{guideMessages.fillPatterns}</h2>
+    <p class="text-muted-foreground">
+      <code>kujaku-fill-*</code>
+      {guideMessages.fillClassJoin}
+      <code>kujaku-bg-*</code>
+      {guideMessages.fillHelp}
+    </p>
+    <Alert role="note" className="my-4">
+      <InfoIcon aria-hidden="true" />
+      <AlertTitle>{guideMessages.important}</AlertTitle>
+      <AlertDescription>
+        <p>
+          {guideMessages.providerIntro}
+          <code>KujakuFillPatternsProvider</code>
+          {guideMessages.providerImport}
+          <code>@/components/kujaku-ui/kujaku-fill-patterns-provider</code>
+          {guideMessages.providerEnd}
+        </p>
+        <p>
+          {guideMessages.colorIntro}
+          <code>colorOverrides</code>
+          {guideMessages.colorHelp}
+        </p>
+      </AlertDescription>
+    </Alert>
+    <FillPatternTable locale="en" />
+    <p class="mt-4">{guideMessages.example}</p>
+    <CodeBlock
+      label={guideMessages.fillExampleLabel}
+      code={chartFillExample}
+      lang="en"
+    />
+    <h2 id="chart-presets">{guideMessages.presets}</h2>
+    <p class="text-muted-foreground">
+      {guideMessages.presetsIntro}
+      <code>@/lib/kujaku-ui/consts</code>
+      {guideMessages.presetsHelp}
+    </p>
+    <CodeBlock
+      label={guideMessages.presetsExampleLabel}
+      code={chartPresetsExample}
+    />
+    <LinePresetTable locale="en" />
+    <div data-prose class="mt-10">
+      <h2 id="universal-design">{resources.title}</h2>
+      <p>
+        {resources.intro}
+        <a href={`${translatedPath("about")}#resources`}>{resources.link}</a>
+        {resources.end}
+      </p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .getting-started :global([data-slot="code-block"]) {
+    margin-block: 1rem;
+  }
+</style>

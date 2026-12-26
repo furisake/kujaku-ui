@@ -1,0 +1,41 @@
+---
+import { cn } from "cn"
+import { buttonVariants } from "@/components/ui/button"
+import {
+  languages,
+  languageAccessibleLabels,
+  type Locale,
+  type Route,
+} from "@/i18n/ui"
+import { useTranslatedPath } from "@/i18n/utils"
+
+interface Props {
+  locale: Locale
+  route: Route
+}
+
+const { locale, route } = Astro.props
+const translatePath = useTranslatedPath(locale)
+const languageEntries = Object.entries(languages) as [Locale, string][]
+---
+
+<ul class="flex flex-wrap gap-2">
+  {languageEntries.map(([lang, label]) => (
+    <li>
+      <a
+        href={translatePath(route, lang)}
+        lang={lang}
+        hreflang={lang}
+        aria-label={languageAccessibleLabels[lang]}
+        aria-current={lang === locale ? "true" : undefined}
+        class={cn(
+          buttonVariants({ variant: "outline", size: "sm" }),
+          lang === locale && "border-2 border-primary dark:border-primary"
+        )}
+        data-slot="button"
+      >
+        {label}
+      </a>
+    </li>
+  ))}
+</ul>

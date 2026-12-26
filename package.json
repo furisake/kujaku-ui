@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run build:shadcn && npm run build:astro",
+    "build:astro": "astro build",
+    "build:shadcn": "node scripts/generate-registry.ts && shadcn build registry.json --output public/r",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint .",
@@ -18,7 +20,7 @@
   "dependencies": {
     "@astrojs/react": "^7",
     "@base-ui/react": "^1.10.0",
-    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/biz-udpgothic": "^5.3.1",
     "@shadcn/react": "^0.3.1",
     "@tailwindcss/vite": "^4",
     "@types/react": "^19",
@@ -44,12 +46,14 @@
   "devDependencies": {
     "@astrojs/check": "^0.9",
     "@eslint/js": "^10",
+    "@types/node": "^22.20.8",
     "eslint": "^10",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17",
-    "prettier": "3.10.3",
-    "prettier-plugin-astro": "1.1.2",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8"

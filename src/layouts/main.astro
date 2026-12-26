@@ -1,15 +1,238 @@
 ---
+import { Moon, Sun } from "lucide-react"
+import {
+  MainNavigation,
+  MobileNavigation,
+  mobileNavigationMedia,
+} from "@/components/layout/navigation"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Button, buttonVariants } from "@/components/ui/button"
+import LanguagePicker from "@/components/LanguagePicker.astro"
+import { languages, navigation, type NavigationPage } from "@/i18n/ui"
+import {
+  getLangFromUrl,
+  getRouteFromUrl,
+  isLocale,
+  useTranslatedPath,
+  useTranslations,
+} from "@/i18n/utils"
 import "@/styles/global.css"
+
+interface Props {
+  page?: NavigationPage
+  title: string
+}
+
+const { page, title } = Astro.props
+const locale = getLangFromUrl(Astro.url)
+const messages = useTranslations(locale)
+const path = getRouteFromUrl(Astro.url)
+const translatePath = useTranslatedPath(locale)
+const homeUrl = translatePath()
+const alternateLocales = Object.keys(languages).filter(isLocale)
+const xHandle = "furisake_777"
+const xProfileUrl = `https://x.com/${xHandle}`
+const links = [
+  ...navigation.map(({ id, path, ja }) => ({
+    id,
+    label: locale === "ja" ? ja : id,
+    href: translatePath(path),
+    hrefLang: locale,
+  })),
+  {
+    id: "GitHub" as const,
+    label: "GitHub",
+    href: "https://github.com/furisake/kujaku-ui",
+  },
+]
+const firstYear = 2026
+const currentYear = new Date().getUTCFullYear()
+const copyrightYears =
+  currentYear > firstYear ? `${firstYear}–${currentYear}` : firstYear
+const container =
+  "mx-auto w-[calc(100%-30px)] max-w-[1180px] min-[701px]:w-[calc(100%-80px)]"
 ---
 
-<html lang="en">
+<html
+  lang={locale}
+  class="scroll-pt-[calc(var(--site-header-height,4.5rem)+0.25rem)]"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Astro App</title>
+    <meta name="description" content={messages.description} />
+    {Astro.site &&
+      alternateLocales.length > 1 &&
+      alternateLocales.map((language) => (
+        <link
+          rel="alternate"
+          hreflang={language}
+          href={new URL(translatePath(path, language), Astro.site).href}
+        />
+      ))}
+    <title>{title}</title>
+    <script is:inline>
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+      const themeStorageKey = "kujaku-theme"
+
+      let theme
+      try {
+        theme = localStorage.getItem(themeStorageKey)
+      } catch {
+        // Storage can be unavailable in some browsers or contexts.
+      }
+
+      function isDarkTheme() {
+        if (theme === "dark" || theme === "light") return theme === "dark"
+        return systemTheme.matches
+      }
+
+      document.documentElement.classList.toggle("dark", isDarkTheme())
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const themeToggle = document.getElementById("theme-toggle")
+
+        function applyTheme() {
+          const dark = isDarkTheme()
+          document.documentElement.classList.toggle("dark", dark)
+          themeToggle.setAttribute("aria-pressed", String(dark))
+        }
+
+        themeToggle.addEventListener("click", () => {
+          theme = isDarkTheme() ? "light" : "dark"
+          applyTheme()
+          try {
+            localStorage.setItem(themeStorageKey, theme)
+          } catch {
+            // The selection still applies to the current page.
+          }
+        })
+
+        systemTheme.addEventListener("change", applyTheme)
+        applyTheme()
+        themeToggle.hidden = false
+      })
+    </script>
   </head>
-  <body>
-    <slot />
+  <body class="flex min-h-dvh flex-col">
+    <header id="site-header" class="sticky top-0 z-30 border-b bg-background">
+      <div
+        class:list={[
+          container,
+          "flex min-h-[58px] flex-wrap items-center gap-2 py-2 min-[701px]:grid min-[701px]:min-h-[65px] min-[701px]:grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)] min-[701px]:gap-4",
+        ]}
+      >
+        <a
+          href={homeUrl}
+          class="mr-auto inline-flex items-center gap-2.5 text-[17px] font-bold tracking-tighter whitespace-nowrap"
+          data-slot="button"
+        >
+          <span class="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground dark:bg-accent dark:text-primary">
+            <span
+              class="size-7 bg-current mask-[url(/favicon.svg)] mask-contain mask-center mask-no-repeat"
+              aria-hidden="true"
+            ></span>
+          </span>
+          Kujaku UI
+        </a>
+        <MainNavigation currentPage={page} links={links} locale={locale} />
+        <div class="ml-auto flex items-center gap-2 min-[701px]:gap-4">
+          <LanguagePicker locale={locale} route={path} />
+          <Button
+            id="theme-toggle"
+            type="button"
+            variant="secondary"
+            size="icon-lg"
+            aria-label={messages.darkMode}
+            aria-pressed="false"
+            hidden
+          >
+            <Moon aria-hidden="true" className="dark:hidden" />
+            <Sun aria-hidden="true" className="hidden dark:block" />
+          </Button>
+          <div class="min-[701px]:hidden">
+            <MobileNavigation
+              client:media={mobileNavigationMedia}
+              links={links}
+              currentPage={page}
+              locale={locale}
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class:list={[container, "flex-1 py-8 min-[701px]:py-12"]}>
+      {page && (
+        <Breadcrumb
+          aria-label={messages.breadcrumb}
+          className="mb-6 ps-3 sm:ps-6"
+        >
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink
+                href={homeUrl}
+                className="inline-flex min-h-6 items-center underline"
+              >
+                {messages.home}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>
+                {links.find(({ id }) => id === page)?.label}
+              </BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      )}
+      <slot />
+    </main>
+
+    <footer class="border-t">
+      <div
+        class:list={[
+          container,
+          "flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-4 text-center",
+        ]}
+      >
+        <p class="text-sm leading-prose text-muted-foreground">
+          © {copyrightYears} furisake
+        </p>
+        <a href={xProfileUrl} class={buttonVariants({ variant: "link" })}>
+          <img
+            src="/brand/x-logo.svg"
+            alt="X"
+            width="16"
+            height="16"
+            class="h-auto w-4 invert dark:invert-0"
+            data-icon="inline-start"
+          />
+          @{xHandle}
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("site-header")
+
+      if (header) {
+        // Keep scroll targets visible when the header wraps or text is resized.
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty(
+            "--site-header-height",
+            `${header.offsetHeight}px`
+          )
+        }).observe(header, { box: "border-box" })
+      }
+    </script>
   </body>
 </html>
