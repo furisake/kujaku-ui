@@ -1,0 +1,27 @@
+---
+import { renderToStaticMarkup } from "react-dom/server"
+import { highlightCode } from "@/lib/highlighter"
+import { Gallery } from "@/components/gallery/gallery"
+import Layout from "@/layouts/main.astro"
+import { pageMessages } from "@/i18n/ui"
+import { getLangFromUrl } from "@/i18n/utils"
+
+const locale = getLangFromUrl(Astro.url)
+const messages = pageMessages[locale]
+const code = 'console.log("Hello Kujaku UI")'
+const [highlightedLine] = (await highlightCode(code, "javascript")) ?? []
+const highlightedCode = renderToStaticMarkup(highlightedLine ?? code)
+---
+
+<Layout page="Gallery" title={messages.galleryTitle}>
+  <div class="mb-8">
+    <h1 id="gallery-top" tabindex="-1" class="mb-3">
+      {messages.galleryHeading}
+    </h1>
+    <p class="max-w-[52ch] text-[15px] leading-prose text-muted-foreground">
+      {messages.galleryDescription}
+    </p>
+  </div>
+
+  <Gallery client:load {locale} {code} {highlightedCode} />
+</Layout>

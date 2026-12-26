@@ -1,0 +1,22 @@
+---
+import { renderToStaticMarkup } from "react-dom/server"
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
+import { highlightCode } from "@/lib/highlighter"
+
+interface Props {
+  label: string
+  code: string
+  lang?: string
+}
+
+const { label, code, lang } = Astro.props
+const highlightedCode = (await highlightCode(code, "tsx"))
+  ?.map((line) => renderToStaticMarkup(line))
+  .join("\n")
+---
+
+<CodeBlock>
+  <CodeBlockContent aria-label={label}>
+    <span {lang} set:html={highlightedCode} />
+  </CodeBlockContent>
+</CodeBlock>

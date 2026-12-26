@@ -37,11 +37,22 @@ const aliases: Record<string, keyof typeof languages> = {
 
 let highlighter: Promise<HighlighterCore> | undefined
 
+const themes = {
+  light: "github-light-high-contrast",
+  dark: "github-dark-high-contrast",
+} as const
+
+// Keep the lowest-contrast token colors legible on highlighted and diff lines.
+const colorReplacements = {
+  [themes.light]: { "#59636e": "#49535e" },
+  [themes.dark]: { "#9198a1": "#b0b7c0", "#ff9492": "#ffa5a3" },
+}
+
 function getHighlighter() {
   highlighter ??= createHighlighterCore({
     themes: [
-      import("shiki/themes/github-light.mjs"),
-      import("shiki/themes/github-dark.mjs"),
+      import("shiki/themes/github-light-high-contrast.mjs"),
+      import("shiki/themes/github-dark-high-contrast.mjs"),
     ],
     langs: [],
     engine: createJavaScriptRegexEngine({ forgiving: true }),
@@ -86,7 +97,8 @@ export async function loadHighlighter(language: string) {
       const tokenize = (text: string) =>
         shiki.codeToTokens(text, {
           lang,
-          themes: { light: "github-light", dark: "github-dark" },
+          themes,
+          colorReplacements,
           defaultColor: false,
           grammarState: state,
         }).tokens

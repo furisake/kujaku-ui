@@ -22,4 +22,11 @@ export default defineConfig([
       "react-refresh/only-export-components": "off",
     },
   },
+  {
+    // These shadcn/ui files initialize state from external APIs in effects.
+    files: ["src/components/ui/carousel.tsx", "src/hooks/use-mobile.ts"],
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ])

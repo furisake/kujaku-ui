@@ -1,0 +1,9 @@
+X logo
+Copyright X Corp. All rights reserved.
+
+The X logo in /brand/x-logo.svg is from the X Brand Toolkit and is
+used to link to the account on X. It is governed by the X brand and
+trademark guidelines. The Kujaku UI MIT License does not grant rights
+to the X logo.
+
+https://about.x.com/en/who-we-are/brand-toolkit
